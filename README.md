@@ -65,3 +65,16 @@ export const firebaseConfig = {
   messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
   appId: "PASTE_FIREBASE_APP_ID"
 };
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "PASTE_ADMIN_USER_UID_HERE";
+    }
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
