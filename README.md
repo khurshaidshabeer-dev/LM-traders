@@ -78,3 +78,22 @@ service cloud.firestore {
     }
   }
 }
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "PASTE_ADMIN_USER_UID_HERE";
+    }
+    match /product-images/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+    match /product-videos/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.size < 30 * 1024 * 1024
+        && request.resource.contentType.matches('video/.*');
+    }
+  }
+}
