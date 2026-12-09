@@ -55,3 +55,13 @@ function renderInventory(){
 }
 function editItem(id){const p=items.find(x=>x.id===id);if(!p)return;editing=id;$("pName").value=p.name||"";$("pCategory").value=p.category||"Other";$("pBrand").value=p.brand||"";$("pPrice").value=p.price||0;$("pQuantity").value=p.quantity||0;$("pDescription").value=p.description||"";$("saveBtn").textContent="Save changes";$("productForm").scrollIntoView({behavior:"smooth"});msg("formMessage","Editing product. Choose a new image/video only if you want to replace it.");}
 async function removeItem(id){if(!confirm("Delete this product from the public store?"))return;try{await deleteDoc(doc(db,"products",id));msg("formMessage","Product deleted.");}catch(e){msg("formMessage","Delete failed: "+e.message);}}
+// Paste your Firebase WEB APP configuration here.
+// Never put a Firebase service-account key or private admin credential in this file.
+export const firebaseConfig = {
+  apiKey: "PASTE_FIREBASE_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_FIREBASE_APP_ID"
+};
